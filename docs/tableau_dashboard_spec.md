@@ -1,27 +1,27 @@
-# Tableau Dashboard Specification
+# Tableau 看板设计规范
 
-## Objective
+## 目标
 
-Build a Tableau dashboard that communicates an A/B experiment decision clearly enough for a product or operations team to act on it.
+构建一个能够清晰表达 A/B 实验决策的 Tableau 看板，让产品、运营和数据分析相关角色能够快速判断实验策略是否值得上线。
 
-The dashboard should not simply show metric lift. It should separate statistical evidence from business direction:
+看板不只展示指标提升，还要区分“业务方向变好”和“统计证据充分”：
 
-- CTR is statistically significant.
-- Purchase rate and retention rate are not statistically significant.
-- ARPU is directional and should be monitored rather than overclaimed.
+- 点击率达到统计显著。
+- 购买率和留存率暂未达到统计显著。
+- ARPU 作为方向性业务指标观察，不能过度解读。
 
-## Audience
+## 目标用户
 
-The dashboard is designed for product managers, operations analysts, and data analysts who need a fast experiment readout:
+看板面向需要快速读懂实验结果的产品经理、运营分析师和数据分析师：
 
-- What changed?
-- Is the change statistically reliable?
-- Where should the team investigate next?
-- Should the feature launch?
+- 实验到底改变了什么？
+- 变化是否具有统计可信度？
+- 下一步应该重点调查哪个环节？
+- 是否应该上线实验策略？
 
-## Data Sources
+## 数据源
 
-Use the final Tableau package:
+使用最终 Tableau 数据包：
 
 ```text
 exports/tableau/manual_dashboard_summary.csv
@@ -32,40 +32,40 @@ exports/tableau/manual_dashboard_srm.csv
 exports/tableau/manual_dashboard_annotations.csv
 ```
 
-The SQL pipeline also produces intermediate `mart_*.csv` files, but those are treated as reproducible build artifacts rather than portfolio-facing files.
+SQL 管线也会生成中间 `mart_*.csv` 文件，但这些文件主要作为可复现的构建产物，不作为作品展示重点。
 
-## Page Structure
+## 页面结构
 
-The dashboard is a single-page experiment command center.
+看板采用单页“实验指挥中心”结构。
 
-### Header
+### 标题区
 
-Title:
+主标题：
 
 ```text
 AB-test——是否使用实验组策略？
 ```
 
-Subtitle or note:
+副标题或说明：
 
 ```text
 SQL 取数生成的 A/B 实验复盘：转化漏斗、统计证据与上线判断。
 ```
 
-### KPI Area
+### KPI 区
 
-Show compact treatment-control comparisons for:
+展示实验组和对照组的简洁对比：
 
 - 点击率
 - 购买率
 - 留存率
 - ARPU
 
-The KPI area should make it obvious that CTR improved, but it should not imply that all downstream metrics are significant.
+KPI 区需要让读者快速看出 CTR 有提升，但不能暗示所有下游指标都已经显著。
 
-### Funnel
+### 漏斗区
 
-Show treatment and control side by side across:
+并排展示实验组与对照组在以下阶段的用户数：
 
 1. 分流用户
 2. 曝光用户
@@ -74,11 +74,11 @@ Show treatment and control side by side across:
 5. 购买用户
 6. 留存用户
 
-The funnel explains whether the treatment effect stays upstream or reaches conversion.
+漏斗用于判断实验效果停留在上游点击，还是传导到了下游转化。
 
-### Segment Diagnosis
+### 分群诊断区
 
-Rank segments by purchase rate and expose detail rows for:
+按购买率对分群排序，并提供明细字段：
 
 - 渠道
 - 设备
@@ -89,11 +89,11 @@ Rank segments by purchase rate and expose detail rows for:
 - 点击用户数
 - 购买用户数
 
-This turns the dashboard from a top-line readout into a next-step investigation tool.
+这部分让看板从“只看总览”变成“可以指导下一步排查”的分析工具。
 
-### Statistical Evidence
+### 统计证据区
 
-Display:
+展示：
 
 - 指标
 - 实验组转化率
@@ -105,31 +105,31 @@ Display:
 - 显著性结论
 - 检验方法
 
-The expected conclusion is:
+预期结论：
 
 ```text
 点击率显著正向；购买率和留存率暂未显著。
 ```
 
-## Visual Style
+## 视觉风格
 
-Use a quiet analytic style:
+使用克制、偏分析型的视觉风格：
 
-- White background.
-- Muted gridlines.
-- Strong color only for comparison and significance.
-- Avoid decorative gradients.
-- Keep labels visible because this project is meant to be reviewed as a portfolio artifact.
+- 白色背景。
+- 弱化网格线。
+- 只在版本对比和显著性结论上使用较强颜色。
+- 避免装饰性渐变。
+- 保留清晰标签，因为该项目需要作为作品集被快速审阅。
 
-## Decision Language
+## 决策表达
 
-Use cautious decision language:
+推荐使用谨慎的结论：
 
 ```text
 建议继续小流量观察，而不是立即全面上线。
 ```
 
-Reason:
+原因：
 
 ```text
 实验组显著提升点击率，但购买率、留存率尚未达到 α=0.05 的显著性标准；ARPU 仅作为方向性指标辅助判断。

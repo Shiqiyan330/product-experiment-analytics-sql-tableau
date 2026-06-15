@@ -1,83 +1,85 @@
-# A/B Test Dashboard Project Writeup
+# A/B Test 看板项目复盘
 
-## 1. Project Goal
+## 1. 项目目标
 
-This project simulates a product analytics workflow for an A/B experiment. The goal is not only to calculate metric differences, but to help a product team decide whether an experimental strategy is ready to launch.
+本项目模拟一个完整的产品 A/B 实验分析流程。目标不只是计算实验组和对照组的指标差异，而是帮助产品团队判断：当前实验策略是否已经具备上线条件。
 
-The dashboard answers five questions:
+看板围绕五个问题展开：
 
-1. Was traffic allocation reliable?
-2. Did the treatment group improve key metrics?
-3. Where did the funnel change?
-4. Which segments performed best?
-5. What decision should the team make next?
+1. 实验分流是否可靠？
+2. 实验组是否提升了核心指标？
+3. 变化主要发生在哪个漏斗环节？
+4. 哪些用户分群表现最好？
+5. 下一步应该上线、继续迭代，还是暂缓？
 
-## 2. Data And Pipeline
+## 2. 数据与管线
 
-The project uses analysis-ready user, event, assignment, and order tables under `data/analysis/`.
+项目使用 `data/analysis/` 下的用户表、事件表、实验分流表和订单表作为分析输入。
 
-The SQL pipeline creates experiment marts for:
+SQL 管线生成以下实验分析表：
 
-- SRM and traffic split checks.
-- Core experiment metrics.
-- Funnel steps.
-- Segment diagnostics.
-- Statistical tests.
-- Recommendation inputs.
+- SRM 与分流检查表。
+- 核心实验指标表。
+- 转化漏斗表。
+- 分群诊断表。
+- 统计检验表。
+- 上线建议输入表。
 
-The Tableau-facing layer is exported as Chinese-labeled CSV files under `exports/tableau/manual_dashboard_*.csv`. This keeps the dashboard easy to build manually in Tableau while preserving a reproducible SQL/Python pipeline.
+面向 Tableau 的最终数据层导出为 `exports/tableau/manual_dashboard_*.csv`。这些 CSV 已经使用中文字段名，方便直接在 Tableau 中拖拽建图，同时保留了 SQL/Python 的可复现流程。
 
-## 3. Metric Logic
+## 3. 指标逻辑
 
-The dashboard separates upstream engagement, downstream conversion, and business value:
+看板把上游互动、下游转化和业务价值分开观察：
 
-- CTR measures whether the new strategy attracts more clicks.
-- Purchase rate measures whether clicks convert into transactions.
-- Retention rate checks whether users return after assignment.
-- ARPU gives a directional read on revenue quality.
+- CTR 衡量新策略是否带来更多点击。
+- 购买率衡量点击之后是否真正转化为购买。
+- 留存率检查用户在实验分流后是否回访。
+- ARPU 提供收入质量的方向性判断。
 
-This separation matters because a product change can improve clicks without improving purchases. In that case, the right decision is usually not a full launch, but more focused iteration.
+这种拆分很重要：一个产品策略可能提升点击，但不一定提升购买。如果只看点击率，很容易把“浅层互动提升”误判为“整体策略有效”。
 
-## 4. Statistical Design
+## 4. 统计设计
 
-CTR, purchase rate, and retention rate are binary conversion metrics, so the project uses a two-sample proportion z-test.
+CTR、购买率和留存率都是二元转化率指标，因此项目使用双样本比例 z 检验。
 
-Dashboard convention:
+看板约定：
 
-- `alpha = 0.05`
-- p-value is shown directly in the statistical evidence table.
-- A metric is considered significant only when `p < 0.05`.
-- ARPU is treated as a directional business metric, not the primary statistical test.
+- 显著性阈值为 `alpha = 0.05`。
+- p 值直接展示在统计证据表中。
+- 只有当 `p < 0.05` 时，才判断为统计显著。
+- ARPU 作为方向性业务指标展示，不作为主要显著性检验结论。
 
-Current results:
+当前结果：
 
-| Metric | p-value | Interpretation |
+| 指标 | p 值 | 解读 |
 | --- | ---: | --- |
-| CTR | 0.003 | Significant positive lift |
-| Purchase rate | 0.231 | Not statistically significant |
-| Retention rate | 0.115 | Not statistically significant |
+| 点击率 | 0.003 | 显著正向 |
+| 购买率 | 0.231 | 暂未达到统计显著 |
+| 留存率 | 0.115 | 暂未达到统计显著 |
 
-## 5. Dashboard Story
+## 5. 看板叙事
 
-The Tableau dashboard is designed as an experiment command center.
+Tableau 看板被设计成一个实验指挥中心。
 
-The top KPI area gives an immediate answer on whether the experiment looks promising. The funnel section then explains where the behavior changed. Segment ranking and the detail table help identify which user groups should be studied further. The statistical evidence table prevents the dashboard from overclaiming an effect that is only directional.
+顶部 KPI 区快速回答实验是否值得继续关注；漏斗区解释行为变化发生在哪个环节；分群排行和明细表帮助定位值得继续观察的用户群体；统计证据表则提醒读者不要把方向性提升过度解读为显著效果。
 
-The intended readout is:
+推荐解读：
 
-> The treatment significantly improves click-through rate, but purchase and retention effects are not statistically significant. The product team should avoid a full launch based only on CTR, continue a controlled rollout, and monitor downstream conversion and ARPU.
+> 实验组显著提升点击率，但购买率和留存率暂未达到统计显著。产品团队不应只基于 CTR 全量上线，而应继续小流量灰度，观察下游转化、留存和 ARPU。
 
-## 6. What This Project Demonstrates
+## 6. 项目体现的能力
 
-This repository demonstrates:
+本项目体现了：
 
-- SQL metric modeling for product experiments.
-- A/B test interpretation with significance thresholds.
-- Funnel and segment decomposition.
-- Tableau dashboard design for decision support.
-- Reproducible analysis packaging with scripts and tests.
+- 用 SQL 建模产品实验指标。
+- 使用显著性阈值解读 A/B 实验。
+- 拆解漏斗和用户分群。
+- 用 Tableau 设计面向决策的分析看板。
+- 用脚本和测试保证分析流程可复现。
 
-## 7. Resume-Safe Summary
+## 7. 简历表述
 
-Built a SQL + Tableau A/B experiment analytics project covering SRM checks, conversion funnel metrics, segment diagnostics, two-sample proportion z-tests, and a Tableau Public decision dashboard. The final readout identified statistically significant CTR lift while purchase and retention metrics remained inconclusive, leading to a controlled rollout recommendation.
+可在简历中概括为：
+
+> 搭建 SQL + Tableau 产品 A/B 实验分析项目，完成 SRM 检查、转化漏斗指标、分群诊断、双样本比例 z 检验和 Tableau Public 决策看板；最终识别实验组点击率显著提升，但购买率和留存率暂未显著，并给出继续小流量观察的建议。
 

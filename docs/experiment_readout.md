@@ -1,32 +1,46 @@
-# Experiment Readout
+# 实验解读模板
 
-## Experiment
+## 实验信息
 
-- Name: homepage_recommendation_v1
-- Data source: deterministic simulated product experiment data unless replaced by a Kaggle dataset.
-- Primary metric: purchase rate
-- Guardrail metric: ARPU
-- Diagnostic metrics: CTR, activation rate, retention rate, segment lift
+- 实验名称：`homepage_recommendation_v1`
+- 数据来源：默认使用确定性的模拟产品实验数据；如果本地存在合适的 Kaggle 数据，则优先接入 Kaggle 数据。
+- 主指标：购买率
+- 护栏指标：ARPU
+- 诊断指标：CTR、激活率、留存率、分群 lift
 
-## Current Result From Kaggle Marketing A/B Data
+## 当前项目结论
 
-When `kagglehub` access is available, the project downloads `faviovaz/marketing-ab-testing` and normalizes `marketing_AB.csv` into the canonical analysis tables.
+当前 Tableau 看板的核心结论是：
 
-- SRM context: the source data is heavily imbalanced between PSA/control and ad/treatment groups, so the traffic allocation should be discussed as a dataset limitation rather than a clean 50/50 product experiment.
-- Purchase rate: treatment is higher than control in the current export.
-- Statistical tests: `mart_statistical_tests.csv` reports positive purchase-rate lift with a 95% confidence interval above zero in the current Kaggle run.
-- Recommendation: launch for the campaign conversion metric, with caveats that CTR, revenue, and retention are unavailable in this Kaggle dataset.
+- 实验组点击率达到统计显著提升。
+- 购买率和留存率在 `alpha = 0.05` 水平下暂未显著。
+- ARPU 可作为方向性业务指标观察，但不应单独作为全面上线依据。
+- 推荐继续小流量观察，而不是直接全量上线。
 
-When Kaggle access is unavailable, the project falls back to deterministic simulated data so the SQL and Tableau workflow remains reproducible offline.
+## 如果使用 Kaggle Marketing A/B 数据
 
-## Readout Structure
+当 `kagglehub` 可用时，项目会下载 `faviovaz/marketing-ab-testing`，并将 `marketing_AB.csv` 规范化为本项目统一的分析表。
 
-1. Check whether variant allocation looks trustworthy.
-2. Compare headline metrics between control and treatment.
-3. Identify funnel stage movement.
-4. Diagnose segment-level differences.
-5. Recommend launch, iterate, or hold.
+需要注意：
 
-## Limitations
+- 该 Kaggle 数据更偏广告投放 A/B 测试，不是完整的产品漏斗实验数据。
+- 原始数据中 PSA/control 与 ad/treatment 样本量明显不均衡，因此 SRM 或分流比例需要作为数据限制说明。
+- 数据适合分析广告展示与转化，但缺少完整的收入、留存和多阶段漏斗字段。
+- 如果使用该数据，应明确说明哪些字段来自原始数据，哪些字段来自模拟补齐。
 
-If using synthetic data, this project demonstrates analytical workflow rather than real company impact. If using Kaggle data, document whether treatment assignment is real or simulated.
+如果 Kaggle 数据不可用，项目会回退到确定性的模拟数据，保证 SQL 和 Tableau 流程可以离线复现。
+
+## 标准解读顺序
+
+1. 先检查实验分流是否可信。
+2. 比较实验组与对照组的核心指标。
+3. 拆解漏斗阶段，判断变化发生在上游还是下游。
+4. 分析分群差异，定位表现较好的用户群体。
+5. 结合 p 值、显著性阈值和业务方向，给出上线、迭代或暂缓建议。
+
+## 局限性
+
+如果使用模拟数据，本项目展示的是分析流程和看板表达能力，不代表真实业务影响。
+
+如果使用 Kaggle 数据，需要单独说明实验分组是否真实、样本比例是否均衡，以及收入和留存字段是否来自原始数据。
+

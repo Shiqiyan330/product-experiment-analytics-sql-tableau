@@ -1,31 +1,32 @@
-# Raw Data
+# 原始数据目录
 
-Preferred Kaggle candidates:
+推荐的 Kaggle 候选数据集：
 
-1. Marketing A/B Testing: https://www.kaggle.com/datasets/faviovaz/marketing-ab-testing
-2. Search candidate: "A/B Testing DataSet" on Kaggle
-3. Fallback candidate: ecommerce user behavior/event datasets
+1. Marketing A/B Testing：https://www.kaggle.com/datasets/faviovaz/marketing-ab-testing
+2. Kaggle 搜索候选：`A/B Testing DataSet`
+3. 备选方向：电商用户行为或事件日志数据集
 
-Place downloaded CSV files in this directory. Raw Kaggle files are ignored by Git.
+请将下载后的原始 CSV 文件放在本目录。原始 Kaggle 文件已被 `.gitignore` 忽略，不会提交到 Git。
 
-For the preferred Marketing A/B Testing dataset, save the file as:
+如果使用首选 Marketing A/B Testing 数据集，请保存为：
 
 ```text
 data/raw/marketing_AB.csv
 ```
 
-Then run:
+然后运行：
 
 ```bash
 make data
 ```
 
-The preparation script will normalize the Kaggle columns into the canonical analysis tables in `data/analysis/`.
+数据准备脚本会将 Kaggle 字段规范化为项目统一的分析表，并写入 `data/analysis/`。
 
-If no suitable Kaggle file is available, run:
+如果本地没有合适的 Kaggle 文件，也可以直接运行：
 
 ```bash
 make data
 ```
 
-This generates deterministic simulated product experiment data in `data/synthetic/`.
+此时脚本会生成确定性的模拟产品实验数据，用于复现 SQL 和 Tableau 分析流程。
+

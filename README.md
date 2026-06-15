@@ -1,39 +1,39 @@
-# Product Experiment Analytics: SQL + Tableau A/B Test
+# 产品实验分析项目：SQL + Tableau A/B Test
 
-Tableau Public: [AB-test dashboard](https://public.tableau.com/app/profile/.81716061/viz/final_17815542884280/AB-test?publish=yes)
+Tableau Public 作品页：[AB-test dashboard](https://public.tableau.com/app/profile/.81716061/viz/final_17815542884280/AB-test?publish=yes)
 
 ![Tableau Public dashboard](assets/tableau_public_dashboard_full.png)
 
-## Project Overview
+## 项目概述
 
-This repository is a reproducible product experiment analytics project. It turns user-level experiment data into SQL marts, statistical evidence tables, and a Tableau Public dashboard for deciding whether a product strategy should be launched, iterated, or held.
+这是一个可复现的产品 A/B 实验分析项目。项目从用户级实验数据出发，通过 SQL 构建指标宽表、漏斗表、分群诊断表和统计检验表，并最终在 Tableau Public 上发布一个用于实验决策的可视化看板。
 
-The project is designed around a product analytics interview scenario: diagnose an A/B test, validate traffic quality, compare funnel movement, identify high-performing user segments, and communicate the decision in a dashboard.
+项目场景面向数据分析/产品分析面试：判断实验流量是否可靠，比较实验组与对照组的关键指标，拆解转化漏斗，定位表现较好的用户分群，并用看板给出谨慎的上线判断。
 
-## Business Questions
+## 分析问题
 
-1. Is the experiment traffic split trustworthy?
-2. Did the treatment group improve product engagement or conversion?
-3. Which funnel stage changed the most?
-4. Which user segments contributed the strongest performance?
-5. Is the evidence strong enough to launch, or should the team continue testing?
+1. 实验流量分配是否可信？
+2. 实验组是否提升了产品互动或转化？
+3. 哪个漏斗环节变化最大？
+4. 哪些用户分群贡献了更好的表现？
+5. 现有证据是否足够支持上线，还是应该继续观察？
 
-## Key Result
+## 核心结论
 
-The current dashboard shows that the treatment group has a statistically significant lift in click-through rate, while purchase rate and retention rate are not statistically significant at `alpha = 0.05`.
+当前看板显示：实验组的点击率有统计显著提升，但购买率和留存率在 `alpha = 0.05` 水平下暂未显著。
 
-Recommended interpretation:
+推荐解读：
 
-> The treatment improves upstream engagement, but downstream purchase and retention evidence is not yet strong enough for a full launch. A safer decision is to continue a small traffic rollout, monitor purchase/retention/ARPU, and extend the experiment before scaling.
+> 实验策略提升了上游点击行为，但下游购买和留存证据还不足以支持全面上线。更稳妥的决策是继续小流量灰度，监控购买率、留存率和 ARPU，并延长实验周期后再判断是否扩大上线。
 
-## Analytics Workflow
+## 分析流程
 
-The workflow has four layers:
+项目分为四层：
 
-1. Data preparation: normalize raw or synthetic experiment data into analysis tables.
-2. SQL marts: compute SRM, KPI, funnel, segment, and statistical-test tables.
-3. Tableau data package: export Chinese-labeled CSV tables for manual Tableau dashboard construction.
-4. Dashboard communication: publish a Tableau Public dashboard with KPI cards, funnel movement, segment diagnosis, and statistical evidence.
+1. 数据准备：将原始数据或模拟实验数据整理为分析表。
+2. SQL 建模：计算 SRM、核心 KPI、漏斗、分群和统计检验结果。
+3. Tableau 数据包：导出带中文字段的 CSV，便于手工搭建 Tableau 看板。
+4. 看板表达：在 Tableau Public 发布包含 KPI、漏斗、分群诊断和统计证据的实验决策看板。
 
 ```text
 data/analysis/*.csv
@@ -48,33 +48,33 @@ exports/tableau/manual_dashboard_*.csv
 tableau/final_dashboard.twb + Tableau Public
 ```
 
-## Repository Structure
+## 仓库结构
 
 ```text
 assets/
-  tableau_public_dashboard_full.png      # Published dashboard screenshot
+  tableau_public_dashboard_full.png      # 已发布看板截图
 
 data/
-  analysis/                              # Analysis-ready CSV tables
-  raw/README.md                          # Raw data instructions
+  analysis/                              # 分析用 CSV 表
+  raw/README.md                          # 原始数据放置说明
 
 docs/
-  experiment_readout.md                  # Experiment interpretation template
-  kaggle_data_assessment.md              # Kaggle dataset suitability notes
-  metric_dictionary.md                   # Metric definitions
-  project_writeup.md                     # Full project thinking and dashboard story
-  tableau_dashboard_build_guide.md       # Tableau build steps
-  tableau_dashboard_spec.md              # Dashboard design spec
-  tableau_manual_data_guide.md           # Manual Tableau data guide
+  experiment_readout.md                  # 实验解读模板
+  kaggle_data_assessment.md              # Kaggle 数据可用性评估
+  metric_dictionary.md                   # 指标口径说明
+  project_writeup.md                     # 项目思路与看板叙事
+  tableau_dashboard_build_guide.md       # Tableau 手工搭建步骤
+  tableau_dashboard_spec.md              # 看板设计规范
+  tableau_manual_data_guide.md           # Tableau 数据包说明
 
 exports/tableau/
-  manual_dashboard_*.csv                 # Final Tableau-ready data package
+  manual_dashboard_*.csv                 # 最终 Tableau 数据包
 
 scripts/
-  prepare_analysis_data.py               # Build analysis tables
-  run_sql_pipeline.py                    # Run DuckDB SQL pipeline
-  build_tableau_manual_dataset.py        # Build Chinese Tableau CSV package
-  check_outputs.py                       # Validate outputs
+  prepare_analysis_data.py               # 生成分析表
+  run_sql_pipeline.py                    # 运行 DuckDB SQL 管线
+  build_tableau_manual_dataset.py        # 生成中文 Tableau CSV 数据包
+  check_outputs.py                       # 校验输出
 
 sql/
   00_create_schema.sql
@@ -82,46 +82,46 @@ sql/
   20_export_tableau.sql
 
 tableau/
-  final_dashboard.twb                    # Tableau workbook used for publication
+  final_dashboard.twb                    # 发布用 Tableau 工作簿
 
 tests/
-  test_*.py                              # Reproducibility checks
+  test_*.py                              # 可复现性测试
 ```
 
-## Metrics And Tests
+## 指标与检验方法
 
-Core metrics:
+核心指标：
 
-- CTR: `click_users / exposure_users`
-- Purchase rate: `purchase_users / exposure_users`
-- Retention rate: `retained_users / assigned_users`
-- ARPU: `revenue / assigned_users`
-- Lift: `treatment_rate - control_rate`
+- CTR：`click_users / exposure_users`
+- 购买率：`purchase_users / exposure_users`
+- 留存率：`retained_users / assigned_users`
+- ARPU：`revenue / assigned_users`
+- Lift：`treatment_rate - control_rate`
 
-Statistical method:
+统计方法：
 
-- CTR, purchase rate, and retention rate are binary conversion metrics.
-- The project uses a two-sample proportion z-test.
-- Significance threshold: `alpha = 0.05`.
-- ARPU is treated as a directional business metric in the dashboard.
+- CTR、购买率、留存率都是二元转化率指标。
+- 项目使用双样本比例 z 检验。
+- 显著性阈值：`alpha = 0.05`。
+- ARPU 在看板中作为方向性业务指标展示，不作为主要显著性结论。
 
-Current statistical evidence:
+当前统计证据：
 
-| Metric | p-value | Conclusion |
+| 指标 | p 值 | 结论 |
 | --- | ---: | --- |
-| CTR | 0.003 | Significant positive lift |
-| Purchase rate | 0.231 | Not significant |
-| Retention rate | 0.115 | Not significant |
+| 点击率 | 0.003 | 显著正向 |
+| 购买率 | 0.231 | 暂未显著 |
+| 留存率 | 0.115 | 暂未显著 |
 
-## Reproduce The Data Package
+## 复现数据包
 
-Install dependencies:
+安装依赖：
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-Run the pipeline:
+运行数据管线：
 
 ```powershell
 python scripts/prepare_analysis_data.py
@@ -130,29 +130,29 @@ python scripts/check_outputs.py
 python scripts/build_tableau_manual_dataset.py
 ```
 
-Run tests:
+运行测试：
 
 ```powershell
 pytest -q
 ```
 
-The final Tableau-ready CSVs are written to:
+最终 Tableau CSV 数据包会写入：
 
 ```text
 exports/tableau/manual_dashboard_*.csv
 ```
 
-## Tableau Dashboard Design
+## Tableau 看板设计
 
-The published dashboard is structured as a decision readout:
+已发布看板采用“实验决策复盘”的结构：
 
-- KPI cards summarize click rate, purchase rate, retention, and ARPU.
-- Funnel bars compare treatment and control across exposure, click, activation, purchase, and retention.
-- Segment ranking highlights high-performing combinations of channel, device, user type, and activity level.
-- Detail table supports drill-down from segment ranking.
-- Statistical evidence table makes the p-value and significance threshold visible.
+- KPI 卡片展示点击率、购买率、留存率和 ARPU。
+- 漏斗条形图比较实验组和对照组在曝光、点击、激活、购买、留存阶段的差异。
+- 分群排行展示渠道、设备、用户类型和活跃度组合下的购买率表现。
+- 分群明细表支持从排行视图下钻到样本和行为明细。
+- 统计证据表直接展示 p 值和显著性阈值，避免只看业务提升而过度解读。
 
-## Notes
+## 说明
 
-The project can use a Kaggle marketing A/B dataset when available, but the final product experiment workflow may fall back to deterministic synthetic data when real funnel, revenue, and retention fields are missing. Synthetic data is used to demonstrate the analysis workflow rather than claim real business impact.
+项目会优先尝试使用 Kaggle Marketing A/B 数据集。当真实数据缺少漏斗、收入或留存字段时，项目会使用确定性的模拟产品实验数据来展示完整分析流程。模拟数据用于证明分析方法和工程复现能力，不用于声称真实业务影响。
 

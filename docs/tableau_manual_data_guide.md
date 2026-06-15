@@ -2,7 +2,7 @@
 
 ## 目标
 
-给 Tableau Desktop / Tableau Public 手工拖拽建图使用，优先连接 `exports/tableau/experiment_analytics.duckdb`，也可以直接连同目录下的 CSV。
+给 Tableau Desktop / Tableau Public 手工拖拽建图使用，优先连接 `exports/tableau/` 目录下的 `manual_dashboard_*.csv`。DuckDB 文件可通过脚本重新生成，但发布仓库默认只保留 CSV 数据包。
 
 ## 推荐连接顺序
 
@@ -49,4 +49,3 @@
 - 直接拖 `manual_dashboard_segments` 做分群表和筛选
 - 直接拖 `manual_dashboard_stats` 做统计证据
 - 直接拖 `manual_dashboard_annotations` 做文字区
-
