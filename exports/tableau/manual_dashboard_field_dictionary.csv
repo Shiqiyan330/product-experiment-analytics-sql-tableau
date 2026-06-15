@@ -1,0 +1,17 @@
+﻿表名,字段名,中文解释
+manual_dashboard_summary,版本,实验版本中文标签：对照组/实验组
+manual_dashboard_summary,分流用户数,进入实验分流的用户数
+manual_dashboard_summary,点击率,点击用户数 / 曝光用户数，单位为百分比
+manual_dashboard_summary,购买率,购买用户数 / 曝光用户数，单位为百分比
+manual_dashboard_summary,ARPU,收入 / 分流用户数
+manual_dashboard_funnel,漏斗阶段,分流、曝光、点击、激活、购买、留存等阶段
+manual_dashboard_funnel,占分流用户比例,当前阶段用户数 / 分流用户数，单位为百分比
+manual_dashboard_segments,分群名称,渠道、设备、用户类型、活跃度的组合
+manual_dashboard_segments,样本提示,样本量是否小于 200 的提示
+manual_dashboard_stats,绝对提升百分点,实验组转化率 - 对照组转化率，单位为百分点
+manual_dashboard_stats,z值,双样本比例 z 检验统计量
+manual_dashboard_stats,p值,基于 z 值计算的双侧 p 值，用于判断是否达到显著性阈值
+manual_dashboard_stats,p值展示,可直接放入 Tableau 表格或 KPI 文本的 p 值文案
+manual_dashboard_stats,显著性结论,positive/negative/inconclusive 的中文结论
+manual_dashboard_srm,实际分流比例,各版本实际样本占比，用于 SRM 检查
+manual_dashboard_annotations,中文文案,可直接复制到 Tableau 标题、脚注、注释中的中文文本
